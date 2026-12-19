@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avindu & Pramodi | Forever Love 2027</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 15px; font-family: sans-serif; background: linear-gradient(135deg, #3b0a2a, #6b1448, #24061a); color: #4a0e2e; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; overflow-x: hidden; }
+  .bg-effects { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .falling-item { position: absolute; top: -30px; animation: fallDown linear infinite; }
+  @keyframes fallDown { 0% { transform: translateY(0) rotate(0deg); opacity: 0.9; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+  .music-btn { position: fixed; top: 15px; right: 15px; background: #ff1e56; color: white; border: 2px solid #ffffff; border-radius: 50%; width: 44px; height: 44px; font-size: 19px; cursor: pointer; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  .page { display: none; position: relative; overflow: hidden; background: linear-gradient(160deg, #ffffff 0%, #ffe6f0 55%, #ffc2dc 100%); padding: 26px 20px; border-radius: 28px; max-width: 420px; width: 100%; z-index: 10; border: 3px solid #ff69b4; animation: fadeIn 0.5s ease, pinkGlow 3s infinite alternate; }
+  @keyframes pinkGlow {
+    0% { border-color: #ff69b4; box-shadow: 0 0 22px rgba(255, 105, 180, 0.8), 0 10px 30px rgba(0,0,0,0.4); }
+    50% { border-color: #ffffff; box-shadow: 0 0 35px rgba(255, 255, 255, 0.95), 0 10px 30px rgba(0,0,0,0.4); }
+    100% { border-color: #ff1e56; box-shadow: 0 0 28px rgba(255, 30, 86, 0.85), 0 10px 30px rgba(0,0,0,0.4); }
+  }
+  .active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  .inner-hearts { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+  .inner-heart { position: absolute; bottom: -20px; opacity: 0.35; animation: floatUpBox linear infinite; }
+  @keyframes floatUpBox { 0% { transform: translateY(0) scale(0.8); opacity: 0.4; } 100% { transform: translateY(-550px) scale(1.2); opacity: 0; } }
+  .content-layer { position: relative; z-index: 5; }
+  .page-badge { font-size: 11px; color: #ffffff; background: #ff1e56; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 8px; font-weight: bold; }
+  .glow-title { color: #d81b60; font-size: 24px; font-weight: bold; text-shadow: 0 2px 8px rgba(255, 105, 180, 0.35); margin-bottom: 10px; }
+  h2 { color: #ad1457; font-size: 20px; margin-bottom: 10px; }
+  p { line-height: 1.65; font-size: 14.5px; color: #5c1338; }
+  .heart-beat { font-size: 52px; display: inline-block; animation: beat 1.2s infinite; margin-bottom: 8px; }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+  input { width: 82%; padding: 13px; margin: 12px 0; border: 2px solid #ff69b4; background: #ffffff; color: #d81b60; border-radius: 30px; text-align: center; font-size: 16px; font-weight: bold; outline: none; }
+  #error { color: #d81b60; font-size: 13px; margin-top: 8px; display: none; font-weight: bold; }
+  .btn { background: linear-gradient(45deg, #ff1e56, #ff6b8b); color: white; border: none; padding: 13px 26px; border-radius: 30px; font-size: 14.5px; font-weight: bold; cursor: pointer; margin-top: 15px; box-shadow: 0 5px 15px rgba(255, 30, 86, 0.4); }
+  .btn-gold { background: linear-gradient(45deg, #d81b60, #ff4081); color: #ffffff; }
+  .gift-box-anim { font-size: 72px; cursor: pointer; display: inline-block; margin: 18px 0; animation: floatGift 1.8s infinite; }
+  @keyframes floatGift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px) scale(1.08); } }
+  .live-box { background: rgba(255, 255, 255, 0.9); border: 1.5px solid #ff69b4; border-radius: 16px; padding: 12px; margin: 12px 0; }
+  .live-title { font-size: 12px; color: #d81b60; font-weight: bold; margin-bottom: 6px; display: block; }
+  .timer-grid { display: flex; justify-content: space-around; gap: 5px; }
+  .time-unit { background: linear-gradient(135deg, #ff1e56, #ff6b8b); padding: 6px 8px; border-radius: 10px; min-width: 60px; }
+  .time-num { font-size: 17px; font-weight: bold; color: #ffffff; display: block; }
+  .time-lbl { font-size: 10px; color: #ffe4e1; }
+  .love-card { background: rgba(255, 255, 255, 0.9); border-left: 4px solid #ff1e56; padding: 12px 14px; border-radius: 12px; margin: 10px 0; text-align: left; }
+  .love-card span { color: #d81b60; font-size: 13px; font-weight: bold; display: block; }
+  .love-card p { color: #4a0e2e; }
+  .grid-8 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+  .gift-card { background: #ffffff; padding: 14px 8px; border-radius: 16px; cursor: pointer; border: 1.5px solid #ff85a2; }
+  .gift-card span { font-size: 32px; display: block; margin-bottom: 4px; }
+  .gift-card p { margin: 0; font-size: 12.5px; font-weight: bold; color: #d81b60; }
+  .photo-frame { width: 100%; max-height: 270px; object-fit: cover; border-radius: 16px; margin: 12px 0; border: 3px solid #ff69b4; }
+  .promise-box { background: rgba(255, 255, 255, 0.9); border: 1.5px dashed #ff1e56; padding: 15px; border-radius: 15px; margin: 15px 0; text-align: left; }
+  .coupon { background: #ffffff; border: 1.5px dashed #d81b60; padding: 12px; border-radius: 14px; margin: 10px 0; }
+  canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 1; }
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop preload="auto"></audio>
+<button class="music-btn" id="musicToggle" onclick="toggleMusic()">🎵</button>
+<div class="bg-effects" id="bgEffects"></div>
+<canvas id="fireworks"></canvas>
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="heart-beat">💝</div>
+    <h1 class="glow-title">❤️ A + P ❤️</h1>
+    <p style="color:#ad1457; font-weight:bold; margin:0;">Avindu Kawshalya & Pramodi</p>
+    <div class="live-box">
+      <span class="live-title">💖 2026 සැප්තැම්බර් 15 සිට අපේ ආදරය...</span>
+      <div class="timer-grid">
+        <div class="time-unit"><span class="time-num" id="loveDays">0</span><span class="time-lbl">දවස්</span></div>
+        <div class="time-unit"><span class="time-num" id="loveHours">0</span><span class="time-lbl">පැය</span></div>
+        <div class="time-unit"><span class="time-num" id="loveMins">0</span><span class="time-lbl">මිනිත්තු</span></div>
+        <div class="time-unit"><span class="time-num" id="loveSecs">0</span><span class="time-lbl">තත්පර</span></div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;">අපේ රහස් Password එක ගහන්න මැණික 🔒</p>
+    <input type="password" id="passInput" placeholder="Password එක...">
+    <br>
+    <button class="btn" onclick="checkPass()">Unlock My Heart ❤️</button>
+    <p id="error">Password එක වැරදියි පැටියෝ! ආයේ try කරන්න 😉</p>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 1 / 19</div>
+    <h1 class="glow-title">✨ Happy New Year 2027! ✨</h1>
+    <p>මගේ මුළු ලෝකෙම ලස්සන කරපු ඔයාට, ආදරය පිරුණු සුභම සුභ අලුත් අවුරුද්දක් වේවා මැණික! ❤️✨</p>
+    <p>2026 අවුරුද්ද මගේ ජීවිතේ අමතක නොවන, ලස්සනම අවුරුද්ද වුණේ මම ඒ හැම මොහොතක්ම ඔයා එක්ක ගත කරපු නිසයි ප්‍රමෝදි.</p>
+    <p style="font-size: 13px; color: #d81b60; font-weight:bold; margin-top: 15px;">පහළ තියෙන පොඩි තෑග්ග touch කරන්න 👇</p>
+    <div class="gift-box-anim" onclick="goPage('page3')">🎁</div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 2 / 19</div>
+    <h2>💫 අපේ කතාවේ ආරම්භය</h2>
+    <img id="imgP3" class="photo-frame" src="" alt="Avindu & Pramodi">
+    <div class="love-card"><span>✨ 2026 සැප්තැම්බර් 15</span><p style="margin:4px 0 0;font-size:13.5px;">අපේ ආදර කතාව පටන් ගත්ත දවස මට අද වගේ මතකයි. එදා ඉඳන් අද වෙනකම් මගේ හදවතේ හැම හුස්මකම ඉන්නේ ඔයා විතරයි මැණික.</p></div>
+    <button class="btn btn-gold" onclick="goPage('page4')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 3 / 19</div>
+    <h2>🥺 මගේ හදවතේ ප්‍රශ්නය</h2>
+    <div class="promise-box" style="text-align:center;">
+      <p style="font-size:16px; font-weight:bold; color:#d81b60; margin:0;">"ප්‍රමෝදි, ඔයා කැමතිද මාත් එක්ක හැමදාමත්, හැම භවයකම එකට ඉන්න? 🌸❤️"</p>
+    </div>
+    <p>මට ඕනේ මගේ ජීවිතේ අන්තිම හුස්ම වෙනකම්ම ඔයාගේ අත අල්ලගෙන, ඔයාගේ ළඟින්ම ඉන්න විතරයි සුදු.</p>
+    <button class="btn btn-gold" onclick="goPage('page5')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 4 / 19</div>
+    <h2>🌹 මම ඔයාට ආදරේ ඇයි?</h2>
+    <div class="love-card"><span>💕 1. ඔයාගේ හිනාව</span><p style="margin:4px 0 0;font-size:13.5px;">ඔයා හිනාවෙද්දී මගේ හිතේ තියෙන හැම දුකක්ම නැති වෙලා යනවා. මගේ මුළු ලෝකෙම එළිය වෙන්නේ ඔයාගේ ඔය ලස්සන හිනාවෙන්.</p></div>
+    <div class="love-card"><span>🥺 2. ඔයා මාව බලාගන්න විදිහ</span><p style="margin:4px 0 0;font-size:13.5px;">මම කේන්ති ගත්ත වෙලාවට මාව ඉවසගෙන, මට පුංචි දෙයක් වුණත් මං වෙනුවෙන් හිතලා මගේ ළඟින්ම ඉන්න එක මට ගොඩක් වටිනවා.</p></div>
+    <button class="btn btn-gold" onclick="goPage('page6')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 5 / 19</div>
+    <h2>🥰 ඔයාගේ මම කැමතිම දේවල්</h2>
+    <div class="love-card"><span>🧸 ඔයාගේ හුරතල් වැඩ</span><p style="margin:4px 0 0;font-size:13.5px;">ඔයා පොඩි ළමයෙක් වගේ හුරතල් වෙද්දී, පුංචි දේටත් තරහා වෙලා ආයෙත් හිනාවෙද්දී මම තවත් ඔයාට පිස්සු වැටෙනවා සුදු.</p></div>
+    <div class="love-card"><span>💖 ඔයාගේ අහිංසක හිත</span><p style="margin:4px 0 0;font-size:13.5px;">කාටවත් වරදක් නොහිතන ඔයාගේ ලස්සන හදවතට මම හැමදාම ගරු කරනවා මැණික.</p></div>
+    <button class="btn btn-gold" onclick="goPage('page7')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="page7">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 6 / 19</div>
+    <h2>🌟 ඔයා මගේ ලොකුම වාසනාව</h2>
+    <div class="promise-box">
+      <p style="margin:0;">මගේ පැටියෝ,<br><br>මේ ලෝකේ හැම කොල්ලෙක්ටම තමන්ව තේරුම් ගන්න, තමන් වෙනුවෙන් ඕනෙම දෙයක් දරාගන්න කෙල්ලෙක් ලැබෙන්නේ නැහැ. ඒත් මම ගොඩක් වාසනාවන්තයි ඔයා වගේ ආදරණීය කෙල්ලෙක් මගේ ජීවිතේට ලැබුණු එක ගැන.<br><br>2026 දී වගේම 2027 දීත්, මගේ මුළු ජීවිත කාලෙමත් මම ඔයාට පණ වගේ ආදරෙයි සුදු. 🥰✨</p>
+    </div>
+    <button class="btn btn-gold" onclick="goPage('page8')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page" id="page8">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 7 / 19</div>
+    <h2>📸 2026 අපේ මතක සටහන්</h2>
+    <img id="imgP8" class="photo-frame" src="" alt="Holding Hands">
+    <div class="love-card"><span>💖 හැමදාම මගේ ළඟින්</span><p style="margin:4px 0 0;font-size:13.5px;">2026 දී ඔයා එක්ක ගත කරපු හැම මොහොතක්ම මම හැමදාමත් ආදරෙන් මතක තියාගන්නවා. 2026 දී මගේ කැමතිම තැන වුණේ ඔයාගේ ළඟයි. ❤️</p></div>
+    <button class="btn btn-gold" onclick="goPage('page9')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 9 -->
+<div class="page" id="page9">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 8 / 19</div>
+    <h2>🤝 අපි පහුකරපු බාධක</h2>
+    <div class="promise-box">
+      <p style="margin:0;">මගේ මැණික,<br><br>2026 අවුරුද්ද පුරාවටම අපි දෙන්නටත් නොයෙක් ප්‍රශ්න, බාධක, පුංචි පුංචි හිත් රිදවීම් ආවා. ඒත් ඒ හැම දෙයක්ම මැද්දේ ඔයා මගේ අත අතාරින්නේ නැතුව මාව විශ්වාස කරගෙන මෙච්චර දුරක් ආපු එක ගැන මට ගොඩක් ආඩම්බරයි සුදු. 🥺❤️</p>
+    </div>
+    <button class="btn btn-gold" onclick="goPage('page10')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 10 -->
+<div class="page" id="page10">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 9 / 19</div>
+    <h2>🌸 මගේ සුදු නෝනාට</h2>
+    <div class="promise-box">
+      <p style="margin:0;">මගේ සුදු නෝනා,<br><br>ගහකට වුණත් ලස්සන මල් පිපෙන්න කලින් තද අව්වටයි වැස්සටයි ඔරොත්තු දෙන්න වෙනවා.. අපි දෙන්නා අද විඳින පුංචි දුක් කරදර හැමදේම අනාගතේ දවසක අපේ ජීවිතේ ලස්සනම සතුට බවට පත් වෙනවා මැණික. අපි දෙන්නගේ හැම හීනයක්ම අපි එකතු වෙලා සැබෑ කරගමු පැටියෝ. 🥺❤️</p>
+    </div>
+    <button class="btn btn-gold" onclick="goPage('page11')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 11 -->
+<div class="page" id="page11">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 10 / 19</div>
+    <h2>✨ 2027 අපේ Bucket List</h2>
+    <div class="love-card"><span>✈️ 1. ලස්සන Trip එකක්</span><p style="margin:4px 0 0;font-size:13.5px;">2027 අවුරුද්දේ අපි දෙන්නා කැමතිම තැනකට ලස්සන ගමනක් යන්න ඕනේ.</p></div>
+    <div class="love-card"><span>🌅 2. අපේ හීන සැබෑ කරගමු</span><p style="margin:4px 0 0;font-size:13.5px;">හැමදාම සතුටින් එකට ඉඳලා තවත් ලස්සන මතකයන් ගොඩක් එකතු කරගමු.</p></div>
+    <button class="btn btn-gold" onclick="goPage('page12')">තෑගි 8ක් බලන්න 🎁 ➡️</button>
+  </div>
+</div>
+<!-- PAGE 12: 8 Gift Boxes -->
+<!-- PAGE 12: 8 Gift Boxes -->
+<div class="page" id="page12">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 11 / 19</div>
+    <h2>🎁 ආදරණීය තෑගි 8ක්</h2>
+    <p style="font-size: 13px;">එක එක Gift Box එක touch කරලා ඇතුළේ තියෙන දේ බලන්න...</p>
+    <div class="grid-8">
+      <div class="gift-card" onclick="openGift(1)"><span>💌</span><p>Gift #1 - මගේ සැනසීම</p></div>
+      <div class="gift-card" onclick="openGift(2)"><span>📸</span><p>Gift #2 - ලස්සන මතකය</p></div>
+      <div class="gift-card" onclick="openGift(3)"><span>🌹</span><p>Gift #3 - රෝස මලක්</p></div>
+      <div class="gift-card" onclick="openGift(4)"><span>🧸</span><p>Gift #4 - හුරතල් පැටියා</p></div>
+      <div class="gift-card" onclick="openGift(5)"><span>🍓</span><p>Gift #5 - Sweet Fruits</p></div>
+      <div class="gift-card" onclick="openGift(6)"><span>🌙</span><p>Gift #6 - සඳ වගේ ඔයා</p></div>
+      <div class="gift-card" onclick="openGift(7)"><span>✨</span><p>Gift #7 - 2027 ප්‍රාර්ථනාව</p></div>
+      <div class="gift-card" onclick="openGift(8)"><span>💍</span><p>Gift #8 - Forever Us</p></div>
+    </div>
+    <button class="btn" onclick="goPage('page14')" style="margin-top: 18px;">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 13: Single Gift View -->
+<div class="page" id="page13">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <h2 id="giftTitle">Gift Title</h2>
+    <img id="giftPhoto" class="photo-frame" src="" alt="Memory" style="display:none;">
+    <div class="promise-box">
+      <p id="giftBody" style="margin:0; white-space: pre-line; font-size:14px;">Message...</p>
+    </div>
+    <button class="btn" onclick="goPage('page12')">⬅️ ආපහු තෑගි 8ට යන්න</button>
+  </div>
+</div>
+
+<!-- PAGE 14 -->
+<div class="page" id="page14">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 12 / 19</div>
+    <h2>✉️ Open When...</h2>
+    <div class="love-card"><span>😢 ඔයාට දුක හිතුණම</span><p style="margin:4px 0 0;font-size:13.5px;">මතක තියාගන්න ඔයා කවදාවත් තනි වෙලා නැහැ. මම හැම වෙලාවෙම ඔයා වෙනුවෙන් ඉන්නවා.</p></div>
+    <div class="love-card"><span>🥺 මාව මතක් වුණාම</span><p style="margin:4px 0 0;font-size:13.5px;">ඇස් දෙක පියාගෙන මාව මතක් කරන්න. මගේ හිත හැම තත්පරේම තියෙන්නේ ඔයා ළඟ.</p></div>
+    <button class="btn btn-gold" onclick="goPage('page15')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 15 -->
+<div class="page" id="page15">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 13 / 19</div>
+    <h2>🎟️ 2027 Love Coupons</h2>
+    <p style="font-size: 13px;">මේ ඕනෙම වවුචර් එකක් 2027 අවුරුද්දේ පාවිච්චි කරන්න පුළුවන්!</p>
+    <div class="coupon"><strong style="color:#d81b60;">🍕 Free Food / Coffee Date</strong><br><span style="font-size:12.5px;">ඔයා කැමතිම කෑමක් කන්න මාත් එක්ක යන්න!</span></div>
+    <div class="coupon"><strong style="color:#d81b60;">🎬 Movie & Long Drive</strong><br><span style="font-size:12.5px;">ඔයා කැමතිම Film එකක් බලන්න යන්න!</span></div>
+    <button class="btn btn-gold" onclick="goPage('page16')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 16 -->
+<div class="page" id="page16">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 14 / 19</div>
+    <h2>🎶 ඔයා වෙනුවෙන් පුංචි කවියක්</h2>
+    <div class="promise-box" style="text-align:center;">
+      <p style="font-style: italic; margin: 0;">"අහසේ තරු වගේ දිලිසෙන ඔයාගේ ඇස් දෙක,<br>මගේ මුළු ලෝකෙම එළිය කළා හැමදාම...<br>2027ත් ඉන් එහාටත් හැම භවයකම,<br>මට ඕනේ ඔයාගේ ළඟින්ම ඉන්න විතරයි..." ❤️</p>
+    </div>
+    <button class="btn btn-gold" onclick="goPage('page17')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 17 -->
+<div class="page" id="page17">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 15 / 19</div>
+    <h2>🤝 2027 මගේ ආදර පොරොන්දුව</h2>
+    <div class="promise-box">
+      <p style="margin: 0;">"අහසට වුණත් ලස්සන වැස්සක් වහින්න කලින් කළු වළාකුළු වලින් වැහෙන්න වෙනවා. ඒ වගේ තමයි අපේ ආදරේත්. 2027 අවුරුද්දෙත් මොන ප්‍රශ්න ආවත්, කවුරු මොනවා කිව්වත් මම ඔයාව තනි කරන්නේ නැහැ පැටියෝ. හැමදාම මම ඔයා ළඟින්ම ඉන්නවා. Promise ❤️🤞"</p>
+    </div>
+    <button class="btn btn-gold" onclick="goPage('page18')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 18 -->
+<div class="page" id="page18">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 16 / 19</div>
+    <h2>💖 මගේ පණට ස්තූතියි</h2>
+    <p>2026 දී මගේ සැනසීම, සතුට සහ ලොකුම ආශිර්වාදය වුණාට ගොඩක් ස්තූතියි ප්‍රමෝදි. ඔයා නැත්නම් මගේ ජීවිතේ මෙච්චර ලස්සන වෙන්නේ නැහැ මැණික.</p>
+    <button class="btn btn-gold" onclick="goPage('page19')">ඊළඟ පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 19 -->
+<div class="page" id="page19">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 17 / 19</div>
+    <h2>💌 අවසාන ආදර පණිවිඩය</h2>
+    <p>මගේ සුදු නෝනා,<br>ඔයාගේ ඇස් වලට කවදාවත් දුකක් දෙන්නේ නැතුව, මගේ පණ වගේ මම ඔයාව බලාගන්නවා පැටියෝ. 2027 අවුරුද්ද ඔයාගේ හැම හීනයක්ම හැබෑ වෙන, සතුට පිරුණු අවුරුද්දක් වේවා!</p>
+    <p style="color: #d81b60; font-weight: bold;">මම ඔයාට පණටත් වඩා ආදරෙයි ප්‍රමෝදි! 😘🌹</p>
+    <button class="btn btn-gold" onclick="goPage('page20')">අවසාන පිටුවට ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 20 -->
+<div class="page" id="page20">
+  <div class="inner-hearts"></div>
+  <div class="content-layer">
+    <div class="page-badge">Page 18 / 19 • Forever Us</div>
+    <div class="heart-beat">❤️</div>
+    <h1 class="glow-title">Forever Yours 2027</h1>
+    <img id="imgP20" class="photo-frame" src="" alt="Forever Us">
+    <p>New year, same love, more memories together.<br>මොන ප්‍රශ්න ආවත් හැමදාමත් මම ඔයා එක්කමයි.</p>
+    <p style="color:#ad1457; font-weight:bold; font-size:16px;">— Avindu Kawshalya</p>
+    <button class="btn" onclick="goPage('page2')">🔄 මුල ඉඳන් ආයෙත් බලන්න</button>
+  </div>
+</div>
+<script>
+  var host1 = ["files", "catbox", "moe"].join(".");
+  var p1 = "https://" + host1 + "/hlakfp.jpg";
+  var p2 = "https://" + host1 + "/zzsbmk.jpg";
+  var p3 = "https://" + host1 + "/slzhvp.png";
+
+  document.getElementById("imgP3").src = p1;
+  document.getElementById("imgP8").src = p2;
+  document.getElementById("imgP20").src = p3;
+
+  var audioHost = ["cdn", "pixabay", "com"].join(".");
+  var audio = document.getElementById("bgMusic");
+  audio.src = "https://" + audioHost + "/audio/2022/05/27/audio_1808fbf07a.mp3";
+  audio.volume = 0.95;
+  audio.playbackRate = 0.85;
+  var isPlaying = false;
+
+  var gifts = {
+    1: { t: "💌 2026 මගේ සැනසීම", p: "", m: "2026 දී මගේ සැනසීම, සතුට සහ ලොකුම ආශිර්වාදය වුණාට ස්තූතියි ප්‍රමෝදි. වචන වලින් කියන්න බැරි තරම් මම ඔයාට ආදරෙයි. ❤️" },
+    2: { t: "📸 අපේ ලස්සනම මතකය", p: p2, m: "2026 දී ඔයා එක්ක ගත කරපු හැම මොහොතක්ම මම හැමදාමත් ආදරෙන් මතක තියාගන්නවා. හැමදාම මේ වගේ හිනාවෙලා ඉන්න මගේ මැණික." },
+    3: { t: "🌹 ඔයා වෙනුවෙන් රෝස මලක්", p: "", m: "මේ ලෝකේ තියෙන ලස්සනම රෝස මලටත් වඩා ඔයාගේ හිත ගොඩක් ලස්සනයි. මම හැමදාම ඔයාට ආදරෙයි." },
+    4: { t: "🧸 මගේ හුරතල් පැටියා", p: p1, m: "මම කේන්ති ගත්ත වෙලාවට මාව ඉවසගෙන, මාව සතුටින් තියන්න ඔයා ගන්න හැම උත්සාහයක්ම මට මේ ලෝකේ හැමදේටම වඩා වටිනවා මැණික." },
+    5: { t: "🍓 Sweet Fruits For My Love", p: "", m: "මේ තෑග්ග වෙනුවෙන් ඊළඟ දවසේ හම්බුණාම ඔයා ආසම රසම රස පළතුරු ටිකක් අරන් දෙන්න මම පොරොන්දු වෙනවා මැණික! 🍓🍇🥭❤️" },
+    6: { t: "🌙 සඳ වගේ ලස්සන ඔයා", p: "", m: "රෑ අහසේ පායන හඳ වගේ ඔයා මගේ ජීවිතේ හැම අඳුරු තැනක්ම එළිය කළා මගේ සුදු නෝනා." },
+    7: { t: "✨ විශේෂ ප්‍රාර්ථනාවක්", p: "", m: "2027 අවුරුද්දේ ඔයාගේ මූණේ තියෙන ඔය ලස්සන හිනාව හැමදාම ඒ විදිහටම තියෙන්න ඕනේ!" },
+    8: { t: "💍 මගේ අනාගතය ඔයයි (A + P)", p: p3, m: "තව අවුරුදු ගාණක් ගියත්, අපි වයසට ගියත් මගේ හදවතේ ඉන්න එකම රැජින ඔයා විතරයි. Happy New Year 2027! ❤️" }
+  };
+
+  function checkPass() {
+    var val = document.getElementById("passInput").value.trim();
+    var valid = ["20260915", "15092026", "2026.09.15", "15/09/2026", "2026-09-15", "1509"];
+    if (valid.indexOf(val) !== -1) {
+      goPage("page2");
+      fireworks();
+      audio.playbackRate = 0.85;
+      audio.play().then(function() {
+        isPlaying = true;
+        document.getElementById("musicToggle").innerText = "🔊";
+      }).catch(function(e) {});
+    } else {
+      document.getElementById("error").style.display = "block";
+    }
+  }
+
+  function toggleMusic() {
+    if (isPlaying) {
+      audio.pause();
+      isPlaying = false;
+      document.getElementById("musicToggle").innerText = "🔇";
+    } else {
+      audio.playbackRate = 0.85;
+      audio.play().then(function() {
+        isPlaying = true;
+        document.getElementById("musicToggle").innerText = "🔊";
+      });
+    }
+  }
+
+  var loveStart = new Date("2026-09-15T00:00:00").getTime();
+  function updateTimer() {
+    var now = new Date().getTime();
+    var diff = now - loveStart;
+    if (diff > 0) {
+      document.getElementById("loveDays").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("loveHours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById("loveMins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById("loveSecs").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+    }
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  function goPage(id) {
+    var pages = document.querySelectorAll(".page");
+    for (var i = 0; i < pages.length; i++) { pages[i].classList.remove("active"); }
+    document.getElementById(id).classList.add("active");
+    window.scrollTo(0, 0);
+  }
+
+  function openGift(n) {
+    var d = gifts[n];
+    document.getElementById("giftTitle").innerText = d.t;
+    document.getElementById("giftBody").innerText = d.m;
+    var img = document.getElementById("giftPhoto");
+    if (d.p !== "") { img.src = d.p; img.style.display = "block"; }
+    else { img.style.display = "none"; }
+    goPage("page13");
+  }
+
+  setInterval(function() {
+    var c = document.getElementById("bgEffects");
+    var icons = ["🌹", "🌸", "❤️", "✨", "💖"];
+    var el = document.createElement("div");
+    el.className = "falling-item";
+    el.innerText = icons[Math.floor(Math.random() * icons.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (Math.random() * 4 + 5) + "s";
+    el.style.fontSize = "18px";
+    c.appendChild(el);
+    setTimeout(function() { el.remove(); }, 9000);
+  }, 500);
+
+  setInterval(function() {
+    var activeBox = document.querySelector(".page.active .inner-hearts");
+    if (!activeBox) return;
+    var hearts = ["❤️", "💖", "💕", "💗"];
+    var h = document.createElement("div");
+    h.className = "inner-heart";
+    h.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+    h.style.left = Math.random() * 90 + "%";
+    h.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    h.style.fontSize = (Math.random() * 10 + 12) + "px";
+    activeBox.appendChild(h);
+    setTimeout(function() { h.remove(); }, 6000);
+  }, 600);
+
+  function fireworks() {
+    var c = document.getElementById("fireworks");
+    var ctx = c.getContext("2d");
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    var list = new Array();
+    setInterval(function() {
+      var x = Math.random() * c.width, y = Math.random() * (c.height * 0.5);
+      var cols = ["#ff1e56", "#ffd700", "#ff85a2", "#ffffff"];
+      var col = cols[Math.floor(Math.random() * cols.length)];
+      for (var i = 0; i < 30; i++) {
+        var a = (Math.PI * 2 * i) / 30, s = Math.random() * 4 + 1.5;
+        list.push({ x: x, y: y, vx: Math.cos(a)*s, vy: Math.sin(a)*s, alpha: 1, color: col });
+      }
+    }, 850);
+    function loop() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      for (var i = list.length - 1; i >= 0; i--) {
+        var p = list[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.alpha -= 0.015;
+        ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); ctx.fill();
+        if (p.alpha <= 0) list.splice(i, 1);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  }
+</script>
+</body>
+</html>
